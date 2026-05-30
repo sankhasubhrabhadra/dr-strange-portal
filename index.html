@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Strange Portal — Hand Tracking Magic</title>
+  <meta name="description" content="Use your camera and hand gestures to conjure Doctor Strange-style mystical portals in augmented reality." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Loading Screen ===== -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="magic-sigil">
+        <div class="sigil-ring ring-1"></div>
+        <div class="sigil-ring ring-2"></div>
+        <div class="sigil-ring ring-3"></div>
+        <div class="sigil-dot"></div>
+      </div>
+      <h1 class="loader-title">The Mystic Arts</h1>
+      <p class="loader-sub" id="loading-status">Initializing hand tracking…</p>
+      <div class="loader-bar">
+        <div class="loader-progress" id="loading-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Main App ===== -->
+  <div id="app" class="hidden">
+    <!-- Hidden video source -->
+    <video id="camera" playsinline autoplay muted></video>
+    <!-- Main render canvas -->
+    <canvas id="scene"></canvas>
+
+    <!-- Instruction HUD -->
+    <div id="hud">
+      <div class="hud-card" id="hud-card">
+        <span class="hud-icon">✋</span>
+        <p>Draw a circle with your index finger to open a portal.<br/><strong>Open two</strong> and watch mystical energy travel between them!</p>
+      </div>
+    </div>
+
+    <!-- Portal counter -->
+    <div id="portal-counter">
+      <span id="portal-count">0</span> portals conjured
+    </div>
+  </div>
+
+  <!-- MediaPipe Hands (loaded from CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
